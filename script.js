@@ -73,7 +73,7 @@ function enableAutoplay() {
         bgMusic.muted = false;
         bgMusic.play().then(() => {
             isPlaying = true;
-            musicBtn.textContent = '🔇';
+            musicBtn.textContent = '🎵';
         }).catch(() => {
             console.log('Autoplay still blocked');
         });
@@ -94,12 +94,12 @@ let isPlaying = false;
 musicBtn.addEventListener('click', () => {
     if (isPlaying) {
         bgMusic.pause();
-        musicBtn.textContent = '🎵';
+        musicBtn.textContent = '🔇';
         isPlaying = false;
     } else {
         bgMusic.muted = false;
         bgMusic.play().then(() => {
-            musicBtn.textContent = '🔇';
+            musicBtn.textContent = '🎵';
             isPlaying = true;
         }).catch(() => {
             alert('Tidak bisa memutar musik. Silakan coba lagi.');
