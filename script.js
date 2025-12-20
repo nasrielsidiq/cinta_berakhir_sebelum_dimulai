@@ -65,6 +65,27 @@ let slides = document.querySelectorAll('.slide');
 let slideInterval;
 let imageCounter = 4;
 
+// Auto-play music on first user interaction
+let hasInteracted = false;
+
+function enableAutoplay() {
+    if (!hasInteracted) {
+        bgMusic.muted = false;
+        bgMusic.play().then(() => {
+            isPlaying = true;
+            musicBtn.textContent = '🔇';
+        }).catch(() => {
+            console.log('Autoplay still blocked');
+        });
+        hasInteracted = true;
+    }
+}
+
+// Add event listeners for first user interaction
+['click', 'touchstart', 'keydown'].forEach(event => {
+    document.addEventListener(event, enableAutoplay, { once: true });
+});
+
 // Music control
 const bgMusic = document.getElementById('bgMusic');
 const musicBtn = document.getElementById('musicBtn');
@@ -76,9 +97,13 @@ musicBtn.addEventListener('click', () => {
         musicBtn.textContent = '🎵';
         isPlaying = false;
     } else {
-        bgMusic.play();
-        musicBtn.textContent = '🔇';
-        isPlaying = true;
+        bgMusic.muted = false;
+        bgMusic.play().then(() => {
+            musicBtn.textContent = '🔇';
+            isPlaying = true;
+        }).catch(() => {
+            alert('Tidak bisa memutar musik. Silakan coba lagi.');
+        });
     }
 });
 
@@ -153,7 +178,8 @@ document.addEventListener('DOMContentLoaded', () => {
     showSlide(0);
     startSlideshow();
     
+    // Start muted autoplay
     bgMusic.play().catch(() => {
-        console.log('Autoplay blocked - user interaction required');
+        console.log('Muted autoplay blocked');
     });
 });
