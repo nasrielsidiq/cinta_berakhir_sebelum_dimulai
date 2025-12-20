@@ -8,7 +8,7 @@ const themes = {
         description: '🌸 Cerita manis tentang cinta yang tak terucap 🌸',
         closing: '🐰 Seperti kelinci yang melompat di padang bunga 🌺',
         copyright: '🐰 Copyright © 2025 by Muca 💕',
-        music: 'cute-music.mp3',
+        music: 'bunny-music.mp3',
         images: ['bunny1.jpg', 'bunny2.jpg', 'bunny3.jpg'],
         imagePrefix: 'bunny'
     },
