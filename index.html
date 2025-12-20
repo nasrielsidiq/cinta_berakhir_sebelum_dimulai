@@ -1,35 +1,54 @@
 <!DOCTYPE html>
-
 <html lang="id">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cinta Belum Sempat Bersemi</title>
+    <title id="pageTitle">Love Story</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+    <audio id="bgMusic" loop>
+        <source id="musicSource" src="" type="audio/mpeg">
+    </audio>
+    
+    <div class="music-control">
+        <button id="musicBtn">🎵</button>
+    </div>
+
     <header class="hero">
         <div class="hero-content">
-            <h1>Kisah yang Tak Pernah Tertulis</h1>
-            <p>Ketika hati bersemi sebelum kata terucap...</p>
+            <div id="themeEmoji" class="theme-emoji"></div>
+            <h1 id="themeTitle"></h1>
+            <p id="themeSubtitle"></p>
         </div>
     </header>
 
     <section class="content">
         <div class="inner-content">
-            <p class="fade-in">Ada cerita yang berakhir bahkan sebelum dimulai.</p>
-            <div class="image-container">
-                <img src="the_image.jpg" alt="Kenangan">
+            <p id="themeDescription" class="fade-in"></p>
+            
+            <div class="slideshow-container">
+                <div class="slide active">
+                    <img id="img1" src="" alt="">
+                </div>
+                <div class="slide">
+                    <img id="img2" src="" alt="">
+                </div>
+                <div class="slide">
+                    <img id="img3" src="" alt="">
+                </div>
+                <button class="prev" onclick="changeSlide(-1)">❮</button>
+                <button class="next" onclick="changeSlide(1)">❯</button>
             </div>
-            <p class="slide-up">Seperti mimpi yang menghilang saat terjaga.</p>
+            
+            <p id="themeClosing" class="slide-up"></p>
         </div>
     </section>
 
     <footer>
-        <p>&copy; Kenangan yang Terpendam</p>
+        <p id="themeCopyright"></p>
     </footer>
-</body>
 
+    <script src="script.js"></script>
+</body>
 </html>
